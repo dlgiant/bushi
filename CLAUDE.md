@@ -45,11 +45,13 @@ Dependencies (declared in `pubspec.yaml`):
 - [`video_player`](https://pub.dev/packages/video_player) — official low-level playback engine (mp4 / HLS). Use one `VideoPlayerController` per angle and keep them in sync via the controller's `position` stream when switching.
 - [`chewie`](https://pub.dev/packages/chewie) — wraps `video_player` with a Material/Cupertino control bar, fullscreen, and aspect-ratio handling. Skip it if a fully custom UI is preferred.
 
+A scaffold widget — `MultiAngleVideoPlayer` in `lib/widgets/multi_angle_video_player.dart` — implements the synchronization pattern: one `VideoPlayerController` per angle, all initialized up front, with `_switchAngle` capturing the old position/playing state and applying it to the new controller. Reuse / extend it rather than reimplementing the sync logic.
+
 When adding bundled clips:
 
 1. Place `.mp4` / `.webm` files under `assets/videos/<technique>/<angle>.mp4` so the angle name is a stable key.
 2. Declare the folder under `flutter:` → `assets:` in `pubspec.yaml` (a folder path with a trailing `/` picks up everything inside).
-3. Load with `VideoPlayerController.asset(...)` per angle; share a single playback state so switching angles preserves position.
+3. Pass a `List<VideoAngle>` to `MultiAngleVideoPlayer` — each angle is `(name, assetPath)`.
 
 Platform notes (apply once `flutter create .` has been run):
 
