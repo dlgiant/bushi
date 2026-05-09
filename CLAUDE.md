@@ -36,6 +36,18 @@ flutter format .                        # format Dart sources
 - `pubspec.yaml` — package metadata and dependencies. App package name is `bushi`, so imports inside the app use `package:bushi/...`.
 - `analysis_options.yaml` — extends `flutter_lints` and additionally enforces `prefer_single_quotes` and `require_trailing_commas`.
 
+## 3D model rendering
+
+The "3D models" feature uses [`flutter_3d_controller`](https://pub.dev/packages/flutter_3d_controller) (declared in `pubspec.yaml`). It renders glTF/GLB assets and exposes playback controls (play/pause animation, change animation, camera orbit) — these map directly to the BACKLOG bullet (rotate, pause, frame-step).
+
+When adding bundled 3D assets:
+
+1. Place `.glb` / `.gltf` files under `assets/models/`.
+2. Declare them under `flutter:` → `assets:` in `pubspec.yaml`.
+3. Load with `Flutter3DController` + the `Flutter3DViewer` widget; see the package README for the current API.
+
+iOS note: `flutter_3d_controller` falls back to a WebView on some platforms, so once `ios/` is generated, ensure `Info.plist` permits the embedded WebView (the package docs are the source of truth here — don't pre-emptively add entries).
+
 ## Conventions
 
 - Match the existing lint rules: single quotes for strings, trailing commas on multi-line argument lists/collections. `flutter analyze` will flag violations.

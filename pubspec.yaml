@@ -12,6 +12,10 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
 
+  # 3D model rendering & animation playback (glTF/GLB).
+  # Drives the "3D models" feature in BACKLOG.md: rotate, pause, frame-step.
+  flutter_3d_controller: ^2.0.0
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
