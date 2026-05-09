@@ -4,20 +4,44 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-This repository is a **stub**. As of this writing it contains only `README.md`, `BACKLOG.md`, `LICENSE`, and this file — there is no source code, no build configuration, and no tests yet. Treat any task as greenfield work and confirm structural decisions with the user before scaffolding.
+`bushi` is a **Flutter app** for teaching martial-arts technique step by step. The repo currently contains a hand-written scaffold of the SDK-agnostic Flutter project files (`pubspec.yaml`, `analysis_options.yaml`, `lib/main.dart`, `test/widget_test.dart`, `.gitignore`, `.metadata`). It is otherwise greenfield — none of the features in `BACKLOG.md` are implemented.
 
-## Intended scope
+**Important**: the platform-specific folders (`android/`, `ios/`, `web/`, `linux/`, `macos/`, `windows/`) have **not** been generated. Before the app can be built or run on a device, run:
 
-Per `README.md`, `bushi` is planned as a **Flutter app** for teaching martial-arts technique step by step. The intended feature set includes:
+```sh
+flutter create .
+```
 
-- Video content
-- Diagrams
-- Games / interactive practice
-- Leaderboard
+from the repo root with Flutter installed locally. That command fills in the platform folders without overwriting the existing `lib/`, `test/`, or `pubspec.yaml`.
 
-When the project is scaffolded, expect a standard Flutter layout (`lib/`, `test/`, `pubspec.yaml`, platform folders under `android/`, `ios/`, etc.) unless the user directs otherwise.
+## Commands
 
-## Conventions to follow
+These assume Flutter is installed and on `PATH`.
 
-- This file's "Project status" and any command/architecture sections must be updated as soon as real code lands. If you scaffold the Flutter project or add tooling, replace the stub notes here with the actual build/test/lint commands and a real architecture overview in the same commit.
-- Do not invent commands, dependencies, or architectural patterns in documentation before they exist in the repo.
+```sh
+flutter pub get                         # fetch dependencies
+flutter analyze                         # static analysis (uses analysis_options.yaml)
+flutter test                            # run all tests
+flutter test test/widget_test.dart      # run a single test file
+flutter test --name "renders title"     # run tests whose name matches
+flutter run                             # run on the default connected device
+flutter run -d chrome                   # run on web (requires `flutter create .` first)
+flutter format .                        # format Dart sources
+```
+
+## Code layout
+
+- `lib/main.dart` — app entry point. `BushiApp` is the root `MaterialApp`; `HomePage` is the placeholder landing screen.
+- `test/` — widget tests; mirror the structure of `lib/` as the app grows.
+- `pubspec.yaml` — package metadata and dependencies. App package name is `bushi`, so imports inside the app use `package:bushi/...`.
+- `analysis_options.yaml` — extends `flutter_lints` and additionally enforces `prefer_single_quotes` and `require_trailing_commas`.
+
+## Conventions
+
+- Match the existing lint rules: single quotes for strings, trailing commas on multi-line argument lists/collections. `flutter analyze` will flag violations.
+- Keep `BACKLOG.md` in sync with feature scope. The checklist mirrors the feature bullets in `README.md` — when a feature ships, tick the box; when scope changes, update both files.
+
+## Notes for future scaffolding work
+
+- Don't commit `pubspec.lock` (already in `.gitignore`) until the team decides on a lock policy; for an app this can be appropriate to commit later.
+- When platform folders are generated via `flutter create .`, review the diff before committing — `flutter create` can rewrite files like `analysis_options.yaml` or add platform code that should be sanity-checked.
