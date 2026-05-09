@@ -2,7 +2,7 @@
 
 Features from `README.md`, not yet implemented:
 
-- [ ] **3D models** — interactive 3D technique models the user can rotate, pause, and step through frame-by-frame for drilling.
+- [ ] **Multi-angle video** — each technique is captured as several short video clips taken from different key positions (e.g. front, side, overhead, partner POV); the player can switch angle, pause, scrub, and slow-mo for drilling.
 - [ ] **Diagrams** — visual breakdowns of stances, footwork, and technique paths.
 - [ ] **Games** — interactive drills that reinforce technique recognition and sequencing.
 - [ ] **Practice** — guided self-practice mode with progress tracking.

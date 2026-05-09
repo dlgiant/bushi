@@ -1,5 +1,5 @@
 name: bushi
-description: "Flutter app for showing martial-arts technique step by step — 3D models, diagrams, games, practice, and leaderboard."
+description: "Flutter app for showing martial-arts technique step by step — multi-angle video, diagrams, games, practice, and leaderboard."
 publish_to: "none"
 version: 0.1.0+1
 
@@ -12,9 +12,11 @@ dependencies:
     sdk: flutter
   cupertino_icons: ^1.0.8
 
-  # 3D model rendering & animation playback (glTF/GLB).
-  # Drives the "3D models" feature in BACKLOG.md: rotate, pause, frame-step.
-  flutter_3d_controller: ^2.0.0
+  # Video playback engine (mp4/HLS). Drives the "Multi-angle video"
+  # feature in BACKLOG.md: pause, scrub, slow-mo, switch camera angle.
+  video_player: ^2.9.1
+  # Higher-level video UI on top of video_player (controls, fullscreen).
+  chewie: ^1.8.5
 
 dev_dependencies:
   flutter_test:

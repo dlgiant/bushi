@@ -36,17 +36,26 @@ flutter format .                        # format Dart sources
 - `pubspec.yaml` — package metadata and dependencies. App package name is `bushi`, so imports inside the app use `package:bushi/...`.
 - `analysis_options.yaml` — extends `flutter_lints` and additionally enforces `prefer_single_quotes` and `require_trailing_commas`.
 
-## 3D model rendering
+## Multi-angle video playback
 
-The "3D models" feature uses [`flutter_3d_controller`](https://pub.dev/packages/flutter_3d_controller) (declared in `pubspec.yaml`). It renders glTF/GLB assets and exposes playback controls (play/pause animation, change animation, camera orbit) — these map directly to the BACKLOG bullet (rotate, pause, frame-step).
+The headline feature is **multi-angle video**: each technique is several short clips shot from different key positions (front, side, overhead, partner POV). The player must let the user switch angle, pause, scrub, and slow down — these come from the BACKLOG bullet, not from the libraries.
 
-When adding bundled 3D assets:
+Dependencies (declared in `pubspec.yaml`):
 
-1. Place `.glb` / `.gltf` files under `assets/models/`.
-2. Declare them under `flutter:` → `assets:` in `pubspec.yaml`.
-3. Load with `Flutter3DController` + the `Flutter3DViewer` widget; see the package README for the current API.
+- [`video_player`](https://pub.dev/packages/video_player) — official low-level playback engine (mp4 / HLS). Use one `VideoPlayerController` per angle and keep them in sync via the controller's `position` stream when switching.
+- [`chewie`](https://pub.dev/packages/chewie) — wraps `video_player` with a Material/Cupertino control bar, fullscreen, and aspect-ratio handling. Skip it if a fully custom UI is preferred.
 
-iOS note: `flutter_3d_controller` falls back to a WebView on some platforms, so once `ios/` is generated, ensure `Info.plist` permits the embedded WebView (the package docs are the source of truth here — don't pre-emptively add entries).
+When adding bundled clips:
+
+1. Place `.mp4` / `.webm` files under `assets/videos/<technique>/<angle>.mp4` so the angle name is a stable key.
+2. Declare the folder under `flutter:` → `assets:` in `pubspec.yaml` (a folder path with a trailing `/` picks up everything inside).
+3. Load with `VideoPlayerController.asset(...)` per angle; share a single playback state so switching angles preserves position.
+
+Platform notes (apply once `flutter create .` has been run):
+
+- **iOS**: `video_player` requires no extra `Info.plist` entries for *bundled* assets; remote HTTPS streams also work out of the box. Only add `NSAppTransportSecurity` exceptions if you load plain-HTTP video.
+- **Android**: needs `INTERNET` in `AndroidManifest.xml` only for remote streams; bundled assets need nothing extra.
+- **Web**: `video_player` supports browser playback for codecs the browser supports; HLS may need a separate path.
 
 ## Conventions
 
